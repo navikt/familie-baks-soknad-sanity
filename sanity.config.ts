@@ -1,5 +1,5 @@
 import { visionTool } from '@sanity/vision';
-import { type AuthConfig, defineConfig, definePlugin } from 'sanity';
+import { type AuthConfig, defineConfig, definePlugin, type WorkspaceOptions } from 'sanity';
 import { structureTool } from 'sanity/structure';
 
 import { customPublishAction } from './actions/customPublishAction';
@@ -12,6 +12,19 @@ const sharedConfig = definePlugin({
     plugins: [structureTool({ structure }), visionTool()],
     schema: { types: schemaTypes },
 });
+
+// Varsler før publisering når et felt fjernes, siden søknadene kan krasje hvis de leser feltet. Gjelder alle
+// arbeidsområder, også prod. Søknadene leser fra prod.
+// - Ikke for planlagte utkast. Der ville varselet stoppe Sanitys egen bekreftelse av «Publish now».
+// - Feltet `action` beholdes, så Sanity fortsatt kjenner igjen handlingen som «Publish».
+const varselVedFjernetFelt: WorkspaceOptions['document'] = {
+    actions: (prev, { versionType }) =>
+        prev.map(originalAction =>
+            originalAction.action === 'publish' && versionType !== 'scheduled-draft'
+                ? Object.assign(customPublishAction(originalAction), { action: originalAction.action })
+                : originalAction
+        ),
+};
 
 const auth: AuthConfig = {
     redirectOnSingle: true,
@@ -35,6 +48,7 @@ export default defineConfig([
         basePath: `/${Dataset.KS_PROD}`,
         plugins: [sharedConfig()],
         auth: auth,
+        document: varselVedFjernetFelt,
     },
     {
         name: 'ks-test',
@@ -44,12 +58,7 @@ export default defineConfig([
         basePath: `/${Dataset.KS_TEST}`,
         plugins: [sharedConfig()],
         auth: auth,
-        document: {
-            actions: prev =>
-                prev.map(originalAction =>
-                    originalAction.action === 'publish' ? customPublishAction(originalAction) : originalAction
-                ),
-        },
+        document: varselVedFjernetFelt,
     },
     {
         name: 'ba-prod',
@@ -59,6 +68,7 @@ export default defineConfig([
         basePath: `/${Dataset.BA_PROD}`,
         plugins: [sharedConfig()],
         auth: auth,
+        document: varselVedFjernetFelt,
     },
     {
         name: 'ba-test',
@@ -68,11 +78,6 @@ export default defineConfig([
         basePath: `/${Dataset.BA_TEST}`,
         plugins: [sharedConfig()],
         auth: auth,
-        document: {
-            actions: prev =>
-                prev.map(originalAction =>
-                    originalAction.action === 'publish' ? customPublishAction(originalAction) : originalAction
-                ),
-        },
+        document: varselVedFjernetFelt,
     },
 ]);
