@@ -12,8 +12,8 @@ importers:
         specifier: 8.17.0
         version: 8.17.0
       '@sanity/icons':
-        specifier: 5.2.1
-        version: 5.2.1(react@19.3.0)
+        specifier: 5.4.0
+        version: 5.4.0(react@19.3.0)
       '@sanity/types':
         specifier: 6.24.0
         version: 6.24.0(@types/react@19.2.18)
@@ -2189,18 +2189,6 @@ packages:
 
   '@sanity/generate-help-url@4.0.0':
     resolution: {integrity: sha512-Ooa4xkLT3TLaX+mw/13fq3IeGdnAkx4rbpVASvRVixzBBvvcL6jPqj50fjlCd+EhgB5GRXBCNNAy/hWXwjZEUA==}
-
-  '@sanity/icons@5.2.1':
-    resolution: {integrity: sha512-P5gY1HRungh4RgCcypdIpu/SKoTwRBTttpbHntZjdW1MO3MK6xEOs+pbAzSARyhh22OcN9PkBBEYk2FL34BvfQ==}
-    engines: {node: '>=20.19 <22 || >=22.12'}
-    peerDependencies:
-      react: ^18 || ^19
-
-  '@sanity/icons@5.2.3':
-    resolution: {integrity: sha512-10nE7IiuXIPIf6ufSKyNwnOE75wghEollUYzkjPUAX+5oenyE5qDFUrMD5MeC+8gxZ8KS61o8sH1mpmhpWx++w==}
-    engines: {node: '>=20.19 <22 || >=22.12'}
-    peerDependencies:
-      react: ^18 || ^19
 
   '@sanity/icons@5.4.0':
     resolution: {integrity: sha512-yoLkmg+VT3ZLByf2mMYo8itpSKvmlGyBbViaXKa1HtrA2ebFHJkAKur1I16TYm5mY0glya0BxI+Ndc+gEjYtvg==}
@@ -7476,14 +7464,6 @@ snapshots:
 
   '@sanity/generate-help-url@4.0.0': {}
 
-  '@sanity/icons@5.2.1(react@19.3.0)':
-    dependencies:
-      react: 19.3.0
-
-  '@sanity/icons@5.2.3(react@19.3.0)':
-    dependencies:
-      react: 19.3.0
-
   '@sanity/icons@5.4.0(react@19.3.0)':
     dependencies:
       react: 19.3.0
@@ -7805,7 +7785,7 @@ snapshots:
     dependencies:
       '@floating-ui/react-dom': 2.1.9(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@sanity/color': 3.0.9
-      '@sanity/icons': 5.2.3(react@19.3.0)
+      '@sanity/icons': 5.4.0(react@19.3.0)
       clsx: 2.1.1
       csstype: 3.2.3
       motion: 14.3.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -7819,7 +7799,7 @@ snapshots:
   '@sanity/ui@5.0.0-alpha.24(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       '@sanity-labs/design-tokens': 0.0.2-alpha.11
-      '@sanity/icons': 5.2.1(react@19.3.0)
+      '@sanity/icons': 5.4.0(react@19.3.0)
       clsx: 2.1.1
       comment-json: 5.0.0
       dialog-closedby-polyfill: 1.4.1
