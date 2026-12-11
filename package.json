@@ -24,15 +24,15 @@
         "sanity"
     ],
     "dependencies": {
-        "@sanity/client": "8.17.0",
+        "@sanity/client": "8.18.0",
         "@sanity/icons": "5.4.0",
-        "@sanity/types": "6.24.0",
+        "@sanity/types": "6.27.0",
         "@sanity/ui": "4.4.9",
-        "@sanity/vision": "6.24.0",
-        "groq": "6.24.0",
+        "@sanity/vision": "6.27.0",
+        "groq": "6.27.0",
         "react": "19.3.0",
         "react-dom": "19.3.0",
-        "sanity": "6.24.0",
+        "sanity": "6.27.0",
         "styled-components": "6.6.0"
     },
     "devDependencies": {
